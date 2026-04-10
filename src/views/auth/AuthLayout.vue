@@ -31,7 +31,7 @@
 .left-side {
   width: 50%;
   height: 100%;
-  background-color: #44a696;
+  background: linear-gradient(135deg, #3b8f84, #44a696);
   .left-side-content {
     height: 100%;
     display: flex;

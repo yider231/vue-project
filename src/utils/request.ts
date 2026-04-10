@@ -33,7 +33,8 @@ service.interceptors.response.use(
     if (code === '200') {
       return response.data
     }else if (code === '-1') {
-      if (!response.config.url?.includes('/login')) {
+      // 排除登录和注册请求的重定向逻辑   
+      if (!response.config.url?.includes('/login') && !response.config.url?.includes('/user/add')) {
         ElMessage.error('登录过期，请重新登录')
 
         // 清除token和用户信息
@@ -47,7 +48,7 @@ service.interceptors.response.use(
       }
     } else {
       // 处理其他状态码
-      return Promise.reject(response.data)
+      return response
     }
   },
   error => {

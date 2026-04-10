@@ -3,7 +3,7 @@
     <div class="title">
       <div class="back-home">
         <el-icon><back /></el-icon>
-        <span>返回首页</span>
+        <router-link to="/">返回首页</router-link>
       </div>
       <div class="title-text">
         <h1>登录您的账户</h1>
@@ -86,7 +86,7 @@ const handleLogin = async () => {
     //根据 用户角色 决定跳转路径
     if (props.loginType === 'user' && userInfo.userType === 1) {
       console.log('用户登录成功')
-      router.push('/home')
+      router.push('/')
     } else if (props.loginType === 'admin' && userInfo.userType === 2) {
       console.log('管理员登录成功')
       router.push('/back/dashboard')
@@ -105,6 +105,9 @@ const handleLogin = async () => {
   .title {
     .back-home {
       margin-bottom: 60px;
+    }
+    .back-home:hover {
+      color: #409eff;
     }
     .title-text {
       display: flex;

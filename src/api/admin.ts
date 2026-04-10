@@ -82,3 +82,4 @@ export function analysisData() {
 export function logout() {
   return service.post('/user/logout')
 }
+

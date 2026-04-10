@@ -8,6 +8,11 @@ import Auth from '@/views/auth/AuthLayout.vue'
 import Login from '@/views/auth/Login.vue'
 import Register from '@/views/auth/Register.vue'
 import AdminLogin from '@/views/auth/AdminLogin.vue'
+import Front from '@/views/front/FrontendLayout.vue'
+import Home from '@/views/front/home.vue'
+import Consult from '@/views/front/Consult.vue'
+import Diary from '@/views/front/Diary.vue'
+import Article from '@/views/front/Article.vue'
 
 //后台端路由配置
 const backendRoutes = [
@@ -86,9 +91,35 @@ const authRoutes = [
   }
 ]
 
+//用户端路由配置
+const frontendRoutes = [
+  {
+    path: '/',
+    component: Front,
+    children: [
+      {
+        path: '',
+        component: Home,
+      },
+      {
+        path: 'consult',
+        component: Consult,
+      },
+      {
+        path: 'diary',
+        component: Diary,
+      },
+      {
+        path: 'article',
+        component: Article,
+      },
+    ]
+  },
+]
+
 const router = createRouter({
   history: createWebHistory(),
-  routes: [...backendRoutes, ...authRoutes]   //拆成一维数组合并
+  routes: [...backendRoutes, ...authRoutes, ...frontendRoutes]   //拆成一维数组合并
 })
 
 //路由守卫
