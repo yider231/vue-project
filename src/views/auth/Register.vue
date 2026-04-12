@@ -42,6 +42,7 @@
         size="large"
         :loading="loading"
         @click="handleRegister"
+        @keyup.enter="handleRegister"
       >
         创建用户
       </el-button>
@@ -60,7 +61,6 @@ import type { FormRules } from 'element-plus'
 import { register } from '@/api/user'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { log } from 'echarts/types/src/util/log.js'
 
 // ================= 表单 =================
 const ruleForm = reactive({

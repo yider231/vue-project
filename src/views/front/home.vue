@@ -32,7 +32,7 @@ const toDiary = () => {
 <style lang="scss" scoped>
 .home-container {
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 100px);
   padding: 5rem;
   color: #fff;
   background: linear-gradient(135deg, #3b8f84, #44a696);

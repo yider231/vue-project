@@ -1,6 +1,9 @@
 <template>
-  <div class="article-container">
-    <h1>文章详情</h1>
+  <div class="diary-container">
+    <div class="diary-header">
+      <img src="@/assets/img/book.png" alt="">
+      <h1>知识文章</h1>
+    </div>
   </div>
 </template>
 
@@ -9,5 +12,26 @@
 </script>
 
 <style lang="scss" scoped>
+.diary-container {
+  width: 100%;
+  height: calc(100vh - 60px);
+  .diary-header {
+    color: #fff;
+    background: linear-gradient(135deg, #e0d86a, #b6e07a);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    img {
+      width: 60px;
+      height: 60px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+    }
+  }
+}
 
-</style>
+</style>  

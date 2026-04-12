@@ -22,7 +22,15 @@
       <el-form-item label="密码" prop="password">
         <el-input v-model="ruleForm.password" size="large" placeholder="请输入密码" type="password" show-password />
       </el-form-item>
-      <el-button class="login-btn" type="primary" size="large" @click="handleLogin">登录账户</el-button>
+      <el-button 
+        class="login-btn" 
+        type="primary" 
+        size="large" 
+        @click="handleLogin" 
+        @keyup.enter="handleLogin"
+      >
+        登录账户
+      </el-button>
     </el-form>
   </div>
 </template>
