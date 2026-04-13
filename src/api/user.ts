@@ -8,3 +8,14 @@ export function register(data: any) {
 export function addSession(data: any) {
   return service.post('/psychological-chat/session/start', data)
 }
+//情绪日志
+export function addDiary(data: any) {
+  return service.post('/emotion-diary', data)
+}
+
+//知识库
+//查询知识文章列表
+export function getKnowledgeArticleList(data: any) {
+  return service.get('/knowledge/article/page', { params: data })
+}
+

@@ -47,6 +47,7 @@ const handleLogout = () => {
   }).then(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('userInfo')
+    localStorage.removeItem('diary')
     router.push('/auth/login')
     ElMessage({
       type: 'success',

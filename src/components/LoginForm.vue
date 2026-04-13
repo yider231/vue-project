@@ -15,6 +15,7 @@
       :model="ruleForm"
       label-position="top"
       :rules="rules"
+      @keydown.enter="handleLogin"
     >
       <el-form-item label="用户名或邮箱" prop="username">
         <el-input v-model="ruleForm.username" size="large" placeholder="请输入用户名或邮箱" />
@@ -27,7 +28,6 @@
         type="primary" 
         size="large" 
         @click="handleLogin" 
-        @keyup.enter="handleLogin"
       >
         登录账户
       </el-button>

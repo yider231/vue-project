@@ -45,7 +45,7 @@
             type="textarea"
             :rows="3"
             placeholder="请输入您想要分享的内容"
-            @keyup="handleKeyUp"
+            @keydown="handleKeyDown"
             maxlength="500"
             clearable 
           />
@@ -83,7 +83,7 @@ const handleAdd = async () => {
   const res = await addSession(newSession)
   console.log(res)
 }
-const handleKeyUp = (e: KeyboardEvent) => {
+const handleKeyDown = (e: KeyboardEvent) => {
   // 按下 Enter 且 没有按 Shift
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault() // 阻止换行
@@ -92,6 +92,7 @@ const handleKeyUp = (e: KeyboardEvent) => {
 }
 const sendMessage = () => {
   if (!inputText.value.trim()) return
+  inputText.value = ''
   console.log(inputText.value)
 }
 
@@ -120,7 +121,7 @@ const sendMessage = () => {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border-radius: 5%;
+    border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     .ai-icon {
       width: 50px;
