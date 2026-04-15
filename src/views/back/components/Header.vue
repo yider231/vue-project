@@ -44,6 +44,7 @@ const handleCommand = (command: string) => {
         // 清除本地存储中的token
         localStorage.removeItem('token')
         localStorage.removeItem('userInfo')
+        localStorage.removeItem('diary')
         ElMessage.success('退出登录成功')
         router.push('/auth/admin-login')
       })

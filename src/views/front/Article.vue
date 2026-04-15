@@ -4,11 +4,12 @@
       <img src="@/assets/img/book.png" alt="">
       <h1>心理健康知识库</h1>
     </div>
-    <div class="article-content">
+    <el-skeleton v-if="loading" :rows="20" animated />
+    <div v-else class="article-content">
       <div class="recommended">
         <div class="recommended-articles">
           <p>推荐阅读</p>
-          <div class="recommended-card" v-for="article in recommendedList" :key="article.id" @click="handleClick(article)">
+          <div class="recommended-card" v-for="article in recommendedList" :key="article.id" @click="handleArticleDetail(article)">
             <h3>{{ article.title }}</h3>
             <p class="recommended-desc">
               <el-icon><Histogram /></el-icon>
@@ -18,13 +19,23 @@
         </div>
       </div>
       <div class="article-list">
-        <div class="article-card" v-for="article in articleList" :key="article.id" @click="handleClick(article)">
-          <img :src="getCoverUrl(article.coverImage)" alt="">
+        <div 
+          class="article-card" 
+          v-for="article in articleList" 
+          :key="article.id" 
+          @click="handleArticleDetail(article)"
+        >
+          <img :src="getCoverUrl(article.coverImage)" alt="" loading="lazy">
           <div class="article-info">
-            <h2>{{ article.title }}</h2>
-            <p><el-icon><UserFilled /></el-icon>{{ article.authorName }}</p>
-            <p><el-icon><List /></el-icon>{{ article.updatedAt }}</p>
-            <p><el-icon><Platform /></el-icon>观看人数：{{ article.readCount }}</p>
+            <div class="title">
+              <h2>{{ article.title }}</h2>
+              <el-tag type="primary">{{ article.categoryName }}</el-tag>
+            </div>
+            <div class="desc">
+              <p><el-icon><UserFilled /></el-icon>{{ article.authorName }}</p>
+              <p><el-icon><List /></el-icon>{{ article.updatedAt }}</p>
+              <p><el-icon><Platform /></el-icon>观看人数：{{ article.readCount }}</p>
+            </div>
           </div>
         </div>
         <div class="pagination">
@@ -46,7 +57,10 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { getKnowledgeArticleList } from '@/api/user'
-import { fileBaseUrl } from '@/config'
+import { fileBaseUrl } from '@/config/index'
+import { useRouter } from 'vue-router'
+
+const loading = ref(true)
 
 const params = reactive({
   sortField: 'readCount',
@@ -61,9 +75,11 @@ const pagination = reactive({
 })
 const recommendedList = ref<any[]>([])
 const articleList = ref<any[]>([])
-onMounted(() => {
-  getArticleList()
-  getRecommendedList()
+onMounted(async () => {
+  loading.value = true
+  await getArticleList()
+  await getRecommendedList()
+  loading.value = false
 })
 const getRecommendedList = async () => {
   const res = await getKnowledgeArticleList(params)
@@ -93,15 +109,16 @@ const handleSizeChange = (size: number) => {
   pagination.currentPage = 1 // 切换条数回第一页
   getArticleList()
 }
-const handleClick = (article: any) => {
-  console.log(article)
+
+const router = useRouter()
+const handleArticleDetail = (article: any) => {
+  router.push(`/article/${article.id}`)
 }
 </script>
 
 <style lang="scss" scoped>
 .article-container {
   width: 100%;
-  height: calc(100vh - 60px);
   .article-header {
     color: #fff;
     background: linear-gradient(135deg, #e0d86a, #b6e07a);
@@ -167,20 +184,26 @@ const handleClick = (article: any) => {
         img {
           width: 300px;
           height: 150px;
-          margin-right: 12px;
+          margin-right: 24px;
         }
         .article-info {
           display: flex;
           flex-direction: column;
-          gap: 8px;
-          h2 {
-            font-size: 24px;
-            font-weight: bold;
-          }
-          p {
+          gap: 24px;
+          .title {
             display: flex;
             align-items: center;
+            gap: 12px;
+          }
+          .desc {
+            display: flex;
+            flex-direction: column;
             gap: 8px;
+            p {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
           }
         }
       }

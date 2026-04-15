@@ -40,6 +40,7 @@ service.interceptors.response.use(
         // 清除token和用户信息
         localStorage.removeItem('token')
         localStorage.removeItem('userInfo')
+        localStorage.removeItem('diary')
         // 重定向到登录页
         window.location.href = '/auth/login'
       }else {

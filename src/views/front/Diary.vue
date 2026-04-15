@@ -13,16 +13,16 @@
         <el-button @click="cancelModify">取消修改</el-button>
       </div>
       <div class="diary-card">
-      <h2>今日情绪评分</h2>
-      <p style="color: #999;">您今天的整体情绪状态如何？（1-10分）</p>
-      <el-rate
-        v-model="newDiary.moodScore"
-        :max="10"
-        :texts=emotionStatus
-        show-text
-        clearable 
-        :disabled="isReadonly"
-      />
+        <h2>今日情绪评分</h2>
+        <p style="color: #999;">您今天的整体情绪状态如何？（1-10分）</p>
+        <el-rate
+          v-model="newDiary.moodScore"
+          :max="10"
+          :texts=emotionStatus
+          show-text
+          clearable 
+          :disabled="isReadonly"
+        />
       </div>
       <div class="diary-card">
         <h2>主要情绪</h2>
@@ -207,7 +207,6 @@ const submitForm = async () => {
 <style lang="scss" scoped>
 .diary-container {
   width: 100%;
-  height: calc(100vh - 60px);
   background-color: #f5f5f5;
   .diary-header {
     color: #fff;

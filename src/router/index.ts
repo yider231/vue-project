@@ -13,6 +13,7 @@ import Home from '@/views/front/home.vue'
 import Consult from '@/views/front/Consult.vue'
 import Diary from '@/views/front/Diary.vue'
 import Article from '@/views/front/Article.vue'
+import ArticleDetail from '@/views/front/ArticleDetail.vue'
 
 //后台端路由配置
 const backendRoutes = [
@@ -113,6 +114,10 @@ const frontendRoutes = [
         path: 'article',
         component: Article,
       },
+      {
+        path: 'article/:id',
+        component: ArticleDetail,
+      }
     ]
   },
 ]

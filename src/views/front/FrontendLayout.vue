@@ -7,10 +7,10 @@
             <h1>心理健康AI助手</h1>
           </div>
           <div class="header-right">
-            <router-link to="/">首页</router-link>
-            <router-link to="/consult" v-if="isLoggedIn">AI咨询</router-link>
-            <router-link to="/diary" v-if="isLoggedIn">情绪日记</router-link>
-            <router-link to="/article">知识库</router-link>
+            <router-link to="/" :class="{'active': $route.path === '/'}">首页</router-link>
+            <router-link to="/consult" v-if="isLoggedIn" :class="{'active': $route.path === '/consult'}">AI咨询</router-link>
+            <router-link to="/diary" v-if="isLoggedIn" :class="{'active': $route.path === '/diary'}">情绪日记</router-link>
+            <router-link to="/article" :class="{'active': $route.path === '/article'}">知识库</router-link>
             <el-button v-if="isLoggedIn" @click="handleLogout">退出登录</el-button>
             <div v-else>
               <el-button @click="handleLogin">登录</el-button>
@@ -101,12 +101,13 @@ const handleRegister = () => {
       a:hover {
         color: #409eff;
       }
+      .active {
+        color: #409eff;
+      }
       gap: 20px;
     }
   } 
   .main {
-    height: 100%;
-    width: 100%;
     padding: 0;
   }
   .footer {
